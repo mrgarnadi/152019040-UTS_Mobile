@@ -56,11 +56,11 @@ class _HomePageState extends State<HomePage> {
               ),
             ),
             ListTile(
-              leading: Icon(Icons.home),
-              title: Text('Splashscreen'),
+              leading: const Icon(Icons.home),
+              title: const Text('Splashscreen'),
               onTap: () {
                 Navigator.of(context).pushReplacement(
-                  MaterialPageRoute(builder: (context) => SplashScreen()),
+                  MaterialPageRoute(builder: (context) => const SplashScreen()),
                 );
               },
             ),
@@ -100,7 +100,7 @@ class _HomePageState extends State<HomePage> {
                     ),
                     const SizedBox(width: 16),
                     const Text(
-                      "Welcome Key!",
+                      "Welcome Sandy!",
                       style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,

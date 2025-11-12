@@ -113,7 +113,7 @@ class _SplashScreenState extends State<SplashScreen>
                                 width: 150,
                                 height: 150,
                                 child: Image.asset(
-                                  'assets/meh.jpg',
+                                  'assets/sandy.jpg',
                                   fit: BoxFit.cover,
                                 ),
                               ),
@@ -139,10 +139,10 @@ class _SplashScreenState extends State<SplashScreen>
                             ),
                           ],
                         ),
-                        child: Column(
-                          children: const [
+                        child: const Column(
+                          children: [
                             Text(
-                              "NRP: 152022096",
+                              "NRP: 152019040",
                               style: TextStyle(
                                 fontSize: 24,
                                 fontWeight: FontWeight.w500,
@@ -151,7 +151,7 @@ class _SplashScreenState extends State<SplashScreen>
                             ),
                             SizedBox(height: 10),
                             Text(
-                              "Keisya Maharani Syahputri",
+                              "Sandyningtias Prajnyautami Putri",
                               style: TextStyle(
                                 fontSize: 20,
                                 fontWeight: FontWeight.w500,

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 class BMI extends StatefulWidget {
+  const BMI({super.key});
+
   @override
   _BMICalculatorState createState() => _BMICalculatorState();
 }
@@ -46,7 +48,7 @@ class _BMICalculatorState extends State<BMI> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('BMI Calculator'),
+        title: const Text('BMI Calculator'),
         elevation: 4,
         backgroundColor: Colors.blue.shade100,
       ),
@@ -70,7 +72,7 @@ class _BMICalculatorState extends State<BMI> {
                 controller: _weightController,
                 decoration: InputDecoration(
                   labelText: 'Weight (kg)',
-                  prefixIcon: Icon(Icons.line_weight),
+                  prefixIcon: const Icon(Icons.line_weight),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -82,7 +84,7 @@ class _BMICalculatorState extends State<BMI> {
                 controller: _heightController,
                 decoration: InputDecoration(
                   labelText: 'Height (cm)',
-                  prefixIcon: Icon(Icons.height),
+                  prefixIcon: const Icon(Icons.height),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -100,7 +102,7 @@ class _BMICalculatorState extends State<BMI> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                child: Text('Calculate'),
+                child: const Text('Calculate'),
               ),
               const SizedBox(height: 20),
               if (_bmi != null)
@@ -116,7 +118,7 @@ class _BMICalculatorState extends State<BMI> {
                       children: [
                         Text(
                           'Your BMI: ${_bmi!.toStringAsFixed(1)}',
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 24,
                             fontWeight: FontWeight.bold,
                           ),

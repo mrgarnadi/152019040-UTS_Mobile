@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class Todo extends StatefulWidget {
-  const Todo({Key? key}) : super(key: key);
+  const Todo({super.key});
 
   @override
   _TodoListPageState createState() => _TodoListPageState();
