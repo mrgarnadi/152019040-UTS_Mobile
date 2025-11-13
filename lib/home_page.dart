@@ -1,8 +1,27 @@
 import 'package:flutter/material.dart';
-import 'package:lagi/bmi.dart';
-import 'package:lagi/calculator.dart';
-import 'package:lagi/splashcreen.dart';
-import 'package:lagi/todolist.dart';
+import 'package:lagi/bmi.dart'; // Pastikan file ini ada
+import 'package:lagi/calculator.dart'; // Pastikan file ini ada
+import 'package:lagi/todolist.dart'; // Pastikan file ini ada
+import 'package:lagi/splashcreen.dart'; // Pastikan file ini ada
+import 'package:lagi/WeatherPage.dart'; // Pastikan nama file dan kelas sesuai
+import 'package:lagi/ContactPage.dart'; // Pastikan nama file dan kelas sesuai
+
+// --- Class Model MenuCard ---
+class MenuCard {
+  final String title;
+  final IconData icon;
+  final Color color;
+  final Widget route;
+  final String description;
+
+  MenuCard({
+    required this.title,
+    required this.icon,
+    required this.color,
+    required this.route,
+    required this.description,
+  });
+}
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -12,53 +31,110 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  // Daftar MenuCard LENGKAP
   final List<MenuCard> _menuItems = [
     MenuCard(
       title: "BMI Calculator",
       icon: Icons.monitor_weight_outlined,
       color: Colors.blue,
-      route: BMI(),
+      route: const BMI(), // Asumsi BMI adalah const
       description: "Calculate your Body Mass Index",
     ),
     MenuCard(
       title: "To-Do List",
       icon: Icons.checklist_rounded,
       color: Colors.green,
-      route: const Todo(),
+      route: const Todo(), // Asumsi Todo adalah const
       description: "Manage your daily tasks",
     ),
     MenuCard(
       title: "Calculator",
       icon: Icons.calculate_outlined,
       color: Colors.orange,
-      route: const Calculator(),
+      route: const Calculator(), // Asumsi Calculator adalah const
       description: "Perform quick calculations",
     ),
+    MenuCard(
+      title: "Cuaca",
+      icon: Icons.cloud_outlined,
+      color: Colors.blueAccent,
+      // PENTING: Gunakan 'const' karena kita sudah memperbaikinya di WeatherPage
+      route: const WeatherPage(), 
+      description: "Check the weather forecast",
+    ),
+    MenuCard(
+      title: "Kontak",
+      icon: Icons.contacts_outlined,
+      color: Colors.teal,
+      // PENTING: Gunakan 'const' karena kita sudah memperbaikinya di ContactPage
+      route: const ContactPage(), 
+      description: "Manage your contact list",
+    ),
   ];
+
+  // --- FUNGSI BARU: MENAMPILKAN DIALOG BIODATA ---
+  void _showBiodataDialog() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Biodata Saya'),
+          content: const SingleChildScrollView(
+            child: ListBody(
+              children: <Widget>[
+                Divider(),
+                Text('Nama: Sandyningtias Prajnyautami Putri', style: TextStyle(fontSize: 16)),
+                SizedBox(height: 8),
+                Text('NIM: 152019040', style: TextStyle(fontSize: 16)),
+                SizedBox(height: 8),
+                Text('Jurusan: Teknik Informatika', style: TextStyle(fontSize: 16)),
+                SizedBox(height: 8),
+                Text('Email: sandyputri18@mhs.itenas.ac.id', style: TextStyle(fontSize: 16)),
+                Divider(),
+                Text('Aplikasi ini dibuat sebagai Ujian Tengah Semester (UTS).'),
+              ],
+            ),
+          ),
+          actions: <Widget>[
+            TextButton(
+              child: const Text('Tutup'),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // --- Bagian Drawer (Menu Samping) ---
       drawer: Drawer(
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
             DrawerHeader(
               decoration: BoxDecoration(
-                color: Colors.blue.shade100,
+                // Warna DrawerHeader diubah menjadi biru seperti tema
+                color: Colors.blue, 
               ),
               child: const Text(
-                'Menu',
+                'Menu Utama',
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 24,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
             ),
             ListTile(
-              leading: const Icon(Icons.home),
+              leading: const Icon(Icons.screen_lock_portrait),
               title: const Text('Splashscreen'),
               onTap: () {
+                // Menggunakan pushReplacement untuk kembali ke Splashscreen
                 Navigator.of(context).pushReplacement(
                   MaterialPageRoute(builder: (context) => const SplashScreen()),
                 );
@@ -67,6 +143,7 @@ class _HomePageState extends State<HomePage> {
           ],
         ),
       ),
+      // --- Bagian Body ---
       body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
@@ -82,11 +159,12 @@ class _HomePageState extends State<HomePage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Custom App Bar
+              // Custom App Bar (Welcome Sandy! dan Ikon Biodata)
               Padding(
                 padding: const EdgeInsets.all(20.0),
                 child: Row(
                   children: [
+                    // Ikon Menu Drawer
                     Builder(
                       builder: (BuildContext context) {
                         return IconButton(
@@ -106,6 +184,13 @@ class _HomePageState extends State<HomePage> {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
+                    const Spacer(),
+                    // IKON BIODATA (BARU)
+                    IconButton( 
+                      icon: const Icon(Icons.person_outline, size: 30),
+                      onPressed: _showBiodataDialog, // PANGGIL FUNGSI BIODATA
+                      color: Colors.black,
+                    ),
                   ],
                 ),
               ),
@@ -114,7 +199,7 @@ class _HomePageState extends State<HomePage> {
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20.0),
                 child: Text(
-                  "",
+                  "Pilih fitur yang ingin Anda gunakan:",
                   style: TextStyle(
                     fontSize: 16,
                     color: Colors.black54,
@@ -124,7 +209,7 @@ class _HomePageState extends State<HomePage> {
 
               const SizedBox(height: 20),
 
-              // Menu Cards
+              // --- Grid Menu Cards ---
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -134,7 +219,8 @@ class _HomePageState extends State<HomePage> {
                       crossAxisCount: 2,
                       crossAxisSpacing: 16,
                       mainAxisSpacing: 16,
-                      childAspectRatio: 0.85,
+                      // PERBAIKAN LAYOUT: childAspectRatio 1.25 agar 5 kartu muat
+                      childAspectRatio: 1.25, 
                     ),
                     itemCount: _menuItems.length,
                     itemBuilder: (context, index) {
@@ -150,9 +236,11 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  // --- Widget untuk Membangun Setiap Kartu Menu ---
   Widget _buildMenuCard(MenuCard menu) {
     return InkWell(
       onTap: () {
+        // Navigasi ke halaman tujuan
         Navigator.push(
           context,
           MaterialPageRoute(builder: (context) => menu.route),
@@ -174,7 +262,7 @@ class _HomePageState extends State<HomePage> {
           borderRadius: BorderRadius.circular(20),
           child: Stack(
             children: [
-              // Background Design
+              // Background Design (Lingkaran)
               Positioned(
                 right: -20,
                 top: -20,
@@ -183,6 +271,18 @@ class _HomePageState extends State<HomePage> {
                   height: 100,
                   decoration: BoxDecoration(
                     color: menu.color.withOpacity(0.1),
+                    shape: BoxShape.circle,
+                  ),
+                ),
+              ),
+              Positioned(
+                left: -40,
+                bottom: -40,
+                child: Container(
+                  width: 80,
+                  height: 80,
+                  decoration: BoxDecoration(
+                    color: menu.color.withOpacity(0.05),
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -231,20 +331,4 @@ class _HomePageState extends State<HomePage> {
       ),
     );
   }
-}
-
-class MenuCard {
-  final String title;
-  final IconData icon;
-  final Color color;
-  final Widget route;
-  final String description;
-
-  MenuCard({
-    required this.title,
-    required this.icon,
-    required this.color,
-    required this.route,
-    required this.description,
-  });
 }

@@ -1,0 +1,1 @@
+const String OPENWEATHER_API_KEY = "e260df19893bda70d25f284eb88ed508";
